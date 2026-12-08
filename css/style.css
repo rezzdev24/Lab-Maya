@@ -1,0 +1,268 @@
+:root {
+    --eco-dark: #0b1f1a;
+    --eco-mid: #113028;
+    --emerald: #10b981;
+    --gold: #f59e0b;
+    --gold-light: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 15% 0%, #13392f 0%, #0b1f1a 45%, #061411 100%);
+    color: #0f172a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .hidden { display: none !important; }
+  
+  /* Glassmorphism & Custom Cards */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(16, 185, 129, 0.15);
+  }
+  .glass-dark {
+    background: rgba(11, 31, 26, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+  }
+
+  /* Animated Hero Grid & Orbs */
+  .hero-grid {
+    background-image: linear-gradient(to right, rgba(52, 211, 153, 0.08) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(52, 211, 153, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  @keyframes floatOrb {
+    0%, 100% { transform: translateY(0px) scale(1); opacity: 0.55; }
+    50% { transform: translateY(-18px) scale(1.06); opacity: 0.85; }
+  }
+  .orb-anim { animation: floatOrb 6s ease-in-out infinite; }
+
+  /* Interactive Buttons */
+  .btn-eco {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px 18px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+    transition: all 0.16s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-eco:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-eco:active:not(:disabled) { transform: translateY(1px); }
+  .btn-eco:disabled { background: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    color: #1c1917;
+    font-weight: 800;
+    border-radius: 12px;
+    padding: 10px 18px;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+    transition: all 0.16s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-gold:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-gold:disabled { background: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
+
+  .btn-outline {
+    background: #f8fafc;
+    color: #0f766e;
+    border: 1.5px solid #99f6e4;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 9px 15px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-outline:hover:not(:disabled) { background: #f0fdfa; border-color: #10b981; }
+  .btn-outline.active-on {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #047857;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  }
+  .btn-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 9px 15px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 10px; }
+
+  /* Progress Stepper */
+  .step-pill {
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.07);
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.2s;
+  }
+  .step-pill.done {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.4);
+  }
+  .step-pill.now {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #061411;
+    font-weight: 800;
+    border-color: #fde68a;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.45);
+  }
+
+  /* Custom Step List in Side Panel */
+  ol.mission-steps { list-style: none; padding: 0; margin: 10px 0; counter-reset: st; }
+  ol.mission-steps li {
+    counter-increment: st;
+    padding: 7px 10px 7px 36px;
+    position: relative;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 4px;
+    transition: 0.2s;
+  }
+  ol.mission-steps li::before {
+    content: counter(st);
+    position: absolute;
+    left: 8px;
+    top: 7px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #475569;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  ol.mission-steps li.now {
+    background: #ecfdf5;
+    color: #064e3b;
+    font-weight: 700;
+    border: 1px solid #a7f3d0;
+  }
+  ol.mission-steps li.now::before {
+    background: #10b981;
+    color: #fff;
+  }
+  ol.mission-steps li.done {
+    color: #059669;
+  }
+  ol.mission-steps li.done::before {
+    content: "✓";
+    background: #d1fae5;
+    color: #059669;
+  }
+
+  /* Input Fields */
+  .stoich-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    text-align: right;
+    background: #f8fafc;
+    transition: 0.15s;
+  }
+  .stoich-input:focus { outline: none; border-color: #10b981; background: #fff; box-shadow: 0 0 0 3px rgba(16,185,129,0.18); }
+  .stoich-input.ok { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+  .stoich-input.no { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+
+  /* SVG Lab Animations */
+  .slot .hit { fill: rgba(16, 185, 129, 0.04); stroke: #10b981; stroke-width: 2; stroke-dasharray: 6 4; rx: 12; transition: 0.2s; cursor: pointer; }
+  .slot.placed .hit { stroke: none; fill: transparent; cursor: default; }
+  .slot:not(.placed) .art { opacity: 0.18; filter: grayscale(1); }
+  .slot.over .hit, .slot:not(.placed):hover .hit { fill: rgba(245, 158, 11, 0.16); stroke: #f59e0b; stroke-width: 2.5; }
+  .slot .slotlbl { font: 700 11px "Plus Jakarta Sans", sans-serif; fill: #047857; pointer-events: none; }
+  .slot.placed .slotlbl { display: none; }
+  .nolabels .slotlbl { display: none; }
+  .locked .slot { pointer-events: none; }
+  .slot.shake .art { animation: shakeAnim 0.35s ease; }
+  @keyframes shakeAnim { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  .flow { stroke-dasharray: 4 10; animation: flowAnim 0.55s linear infinite; }
+  @keyframes flowAnim { to { stroke-dashoffset: -14; } }
+  .stir { transform-box: fill-box; transform-origin: center; animation: stirAnim 0.45s linear infinite; }
+  @keyframes stirAnim { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.15); } }
+  .bub { animation: riseAnim 1.5s linear infinite; }
+  @keyframes riseAnim { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-72px); opacity: 0; } }
+  .vap { animation: riseAnim 2.1s linear infinite; }
+  .pour { stroke-dasharray: 6 4; animation: flowAnim 0.3s linear infinite; }
+  .swirl { animation: swirlAnim 0.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes swirlAnim { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+  /* Progress Bars */
+  .prog-track { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+  .prog-fill-eco { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); width: 0%; transition: width 0.12s linear; }
+  .prog-fill-gold { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); width: 0%; transition: width 0.12s linear; }
+
+  /* Toast Notification */
+  .toast-box {
+    position: fixed; left: 50%; bottom: 24px;
+    transform: translateX(-50%) translateY(40px);
+    background: #0b1f1a; color: #f8fafc;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    padding: 11px 18px; border-radius: 14px;
+    font-size: 0.88rem; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 100; max-width: 92vw; text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+  }
+  .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast-box.bad { background: #7f1d1d; border-color: #f87171; }
+  .toast-box.good { background: #064e3b; border-color: #34d399; }
+
+  /* Table Styles */
+  table.rekap-tbl { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  table.rekap-tbl th, table.rekap-tbl td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; white-space: nowrap; }
+  table.rekap-tbl th { background: #ecfdf5; color: #065f46; position: sticky; top: 0; }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certPrint, #certPrint * { visibility: visible; }
+    #certPrint { position: fixed; left: 0; top: 0; width: 100vw; }
+    #certPrint svg { width: 100%; box-shadow: none; border-radius: 0; }
+    @page { size: A4 landscape; margin: 0; }
+  }
+
+  /* Game Evaluasi: Reactor Rush */
+  @keyframes qzPop { 0% { transform: scale(0.94); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
+  #panel [data-act="qzAns"], #panel [data-act="qzSop"], #panel [data-act="qzTF"] { animation: qzPop 0.22s ease-out both; }
+  #panel [data-act="qzTF"]:active, #panel [data-act="qzAns"]:active, #panel [data-act="qzSop"]:active { transform: scale(0.97); }
